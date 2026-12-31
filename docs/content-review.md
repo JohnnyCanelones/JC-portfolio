@@ -25,7 +25,7 @@ Six new outlines remain `draft: true`: WealthOS full-stack architecture, asynchr
 
 ## Before release
 
-- Confirm the final domain; `example.com`, `noindex`, and crawl blocking are intentionally retained.
+- Verify the canonical production URLs on `johnnycanelones.dev` after deployment.
 - Supply a verified GitHub profile/repository URL if it should be visible.
 - Review final editorial wording and approve any additional employer implementation detail before adding it.
 - Add authorized screenshots for text-only professional projects and sanitized WealthOS product screens when available.

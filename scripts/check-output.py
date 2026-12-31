@@ -91,6 +91,17 @@ class PublicOutput(unittest.TestCase):
                 self.assertTrue(img.get('width') and img.get('height'))
         # A published text-only project must build without inventing an image.
         self.assertFalse(DOCS[ROOT/'projects/brikmate/index.html'].images)
+    def test_robots(self):
+        directives = [
+            line.strip() for line in (ROOT / 'robots.txt').read_text().splitlines()
+            if line.strip() and not line.lstrip().startswith('#')
+        ]
+        self.assertEqual(directives, [
+            'User-agent: *',
+            'Allow: /',
+            'Sitemap: https://johnnycanelones.dev/sitemap.xml',
+        ])
+
     def test_sitemap(self):
         tree = ET.parse(ROOT/'sitemap.xml')
         urls = [n.text for n in tree.iter() if n.tag.endswith('loc')]
@@ -98,6 +109,11 @@ class PublicOutput(unittest.TestCase):
         self.assertFalse(any('/blog' in u or '_draft' in u for u in urls))
         self.assertTrue(any('/projects/wealthos/' in u for u in urls))
         self.assertTrue(any('/certifications/' in u for u in urls))
+        for url in urls:
+            path = urlsplit(url).path
+            self.assertNotEqual(path, '/resume.pdf')
+            doc = DOCS[ROOT / path.lstrip('/') / 'index.html']
+            self.assertNotIn('noindex', (doc.meta.get('robots') or '').lower(), url)
     def test_javascript_budget(self):
         for doc in DOCS.values():
             sources = set(doc.scripts)

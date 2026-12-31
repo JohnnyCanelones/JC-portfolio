@@ -27,7 +27,7 @@
 - Johnny's supplied portrait appears in About. The favicon uses his `&lt;/&gt;` tattoo as an authentic personal mark; the header pairs it with his initials as `JC&lt;/&gt;`.
 - The system color scheme is now the first-visit default. Explicit light and dark choices are persisted.
 - GitHub is omitted from visible links until its URL is verified.
-- Production Lighthouse mobile lab results: Performance 100, Accessibility 100, Best Practices 100, SEO 66. SEO remains below target because the site is deliberately `noindex` while its configured domain is a placeholder and `robots.txt` disallows crawling.
+- Phase 2 Lighthouse mobile lab results: Performance 100, Accessibility 100, Best Practices 100, SEO 66. That build used a placeholder domain, `noindex`, and a restrictive `robots.txt`.
 - Visual review covered desktop and mobile in both themes, with two refinement passes. Responsive overflow checks passed at 320, 390, 768, 1024, 1440, and 1920 CSS pixels.
 
 ## Phase 3 delivery

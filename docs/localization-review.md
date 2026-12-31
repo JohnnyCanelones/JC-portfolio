@@ -31,7 +31,7 @@ Blog outlines remain unpublished English drafts. No translation changes their pu
 - Same-route localization cannot provide independent Spanish canonicals, reciprocal `hreflang`, Spanish sitemap URLs or Spanish rendering without JavaScript. This is the explicit tradeoff of the owner's requested URL model.
 - Static crawlers receive the English document and metadata. Do not claim independent Spanish SEO coverage.
 - A physical iOS device, screen reader, Firefox and WebKit automation were not available in this review.
-- The configured domain is still `https://example.com`; the site remains deliberately `noindex` until launch information is supplied.
+- The localization review used a placeholder domain. The configured production origin is now `https://johnnycanelones.dev`.
 
 ## Future review
 
