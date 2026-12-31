@@ -73,7 +73,7 @@ The output is static `dist/`, suitable for Vercel static hosting. CI validates p
 2. Provide a verified GitHub URL if it should appear.
 3. Review the downloadable resume at `public/resume.pdf`; it contains a phone number.
 4. Replace the provisional social sharing image, add real screenshots for remaining projects where permitted, and review content with Johnny.
-5. Review `public/robots.txt`, which still disallows crawling pending explicit launch approval.
+5. Verify that production serves the sitemap declared in `public/robots.txt` and returns `X-Robots-Tag: noindex` for the downloadable PDF.
 
 No deployment has been performed.
 
@@ -85,4 +85,4 @@ Blog entries default to drafts. Preview locally at `/blog/_draft/<slug>/`. No `/
 
 Run `pnpm validate` (format, lint, types, build and output tests), then `pnpm test:publishing` for isolated content-schema/publication fixtures. Tests require Node 24 and Python 3. Browser checks are optional and use an existing Playwright installation; see `docs/phase3-validation.md`. No browser-testing package is shipped to visitors.
 
-The domain remains provisional, and indexing remains disabled. Do not deploy or enable indexing without the owner's explicit launch approval.
+The production domain is configured as `https://johnnycanelones.dev`. Production deployment requires the owner's explicit approval.
